@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>배포 테스트 페이지</title>
+  <style>
+    body {
+      font-family: "Pretendard", "Malgun Gothic", sans-serif;
+      background: #f5f7fb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: #fff;
+      padding: 32px 40px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      text-align: center;
+      max-width: 420px;
+      width: 90%;
+    }
+    h1 { font-size: 1.5rem; margin-bottom: 8px; }
+    p { color: #555; }
+    input {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      width: 70%;
+      font-size: 1rem;
+    }
+    button {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      background: #2563eb;
+      color: #fff;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    button:hover { background: #1d4ed8; }
+    #result { margin-top: 16px; font-weight: bold; color: #2563eb; }
+    .time { margin-top: 20px; font-size: 0.85rem; color: #999; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🎉 배포 성공!</h1>
+    <p>이 페이지가 보이면 GitHub → Vercel 배포가 잘 된 것입니다.</p>
+
+    <div>
+      <input id="nameInput" type="text" placeholder="이름을 입력하세요">
+      <button onclick="sayHello()">확인</button>
+    </div>
+    <div id="result"></div>
+
+    <div class="time">페이지를 연 시각: <span id="now"></span></div>
+  </div>
+
+  <script>
+    document.getElementById("now").textContent = new Date().toLocaleString("ko-KR");
+
+    function sayHello() {
+      const name = document.getElementById("nameInput").value.trim();
+      document.getElementById("result").textContent =
+        name ? `${name}님, 환영합니다! 👋` : "이름을 입력해 주세요.";
+    }
+  </script>
+</body>
+</html>
